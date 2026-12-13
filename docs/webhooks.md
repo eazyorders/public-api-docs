@@ -57,6 +57,7 @@ const dataYouWillReceive = {
   cost: 730, // products costs
   shipping_cost: 20, // shipping costs
   total_cost: 750, // total costs
+  store_currency: "EGP", // ISO 4217 code of the store currency, omitted when unknown
   status: "pending",
   full_name: "Violet Henson", // customer name
   phone: "01034567890", // customer phone
@@ -138,8 +139,15 @@ const dataYouWillReceive = {
   old_status: "pending", // previous order status
   new_status: "paid", // new order status
   payment_ref_id: "TX1234567890", // payment reference id if available
+  store_currency: "EGP", // ISO 4217 code of the store currency, omitted when unknown
 };
 ```
+
+#### Store Currency
+
+The order webhooks (Order Created, order updates) and the Order Status Change webhook include `store_currency`: the [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) code of the store currency, such as `EGP`, `SAR` or `USD`. All the amounts of the order (`cost`, `shipping_cost`, `total_cost`, cart item prices) are in this currency.
+
+The field is omitted when the store currency is not known, so treat it as optional.
 
 ## Deleting a Webhook
 
